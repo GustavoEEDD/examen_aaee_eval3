@@ -1,14 +1,30 @@
-name: Test Push Action
+name: Build and Publish Package
 on:
   push:
-    branches: [ main, master ] # Se activa en ambas por si acaso
+    branches: [ main, master ]
 
 jobs:
-  check-push:
+  build-and-push:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      - name: Checkout del codigo
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Mensaje de confirmacion
-        run: echo "¡El push se ha detectado correctamente en GitHub Actions!"
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          # CAMBIA ESTO A MINÚSCULAS MANUALMENTE
+          tags: ghcr.io/gustavoeedd/examen_aaee_eval3:latest
