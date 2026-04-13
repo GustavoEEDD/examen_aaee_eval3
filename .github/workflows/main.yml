@@ -1,0 +1,14 @@
+name: Test Push Action
+on:
+  push:
+    branches: [ main, master ] # Se activa en ambas por si acaso
+
+jobs:
+  check-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del codigo
+        uses: actions/checkout@v4
+
+      - name: Mensaje de confirmacion
+        run: echo "¡El push se ha detectado correctamente en GitHub Actions!"
